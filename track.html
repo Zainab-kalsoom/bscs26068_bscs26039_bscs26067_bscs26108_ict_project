@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365d">
+  <title>Track</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
+  <h1>Check your result</h1>
+  <form id="form">
+    <label for="codeInput">Tracking code</label>
+    <input type="text" id="codeInput" maxlength="8" autocomplete="off" required>
+    <button>Check</button>
+  </form>
+  <div id="result" role="status"></div>
+  <p id="mode" class="small"></p>
+  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365d">
+  <title>Check before you go</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
+  <button type="button" id="language" class="plain">اردو</button>
+  <h1 id="title">Check before you go</h1>
+  <label for="service" id="serviceLabel">Choose your service</label>
+  <select id="service"></select>
+  <p id="fee"></p>
+  <h2 id="tickLabel">Tick what you already have</h2>
+  <ul id="list"></ul>
+  <p id="result" role="status"></p>
+  <a class="button" id="applyLink" href="apply.html">Apply now</a>
+  <p id="source" class="small"></p>
+  <p id="mode" class="small"></p>
+  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

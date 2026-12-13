@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365d">
+  <title>Apply</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
+  <h1>Apply and pick a time</h1>
+  <form id="form">
+    <label for="service">Service</label>
+    <select id="service" required></select>
+    <label for="slot">Date and time of visit</label>
+    <input type="datetime-local" id="slot" required>
+    <label for="file">Sample document (image or PDF)</label>
+    <input type="file" id="file" accept="image/*,application/pdf" required>
+    <p class="warn">Upload a made-up sample only. Never a real CNIC.</p>
+    <button id="send">Send</button>
+  </form>
+  <p id="message" role="status"></p>
+  <p id="code" class="code"></p>
+  <p id="mode" class="small"></p>
+  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="apply.js"></script>
+</body>
+</html>
