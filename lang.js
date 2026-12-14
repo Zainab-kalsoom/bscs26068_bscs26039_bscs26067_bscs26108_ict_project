@@ -9,7 +9,6 @@ const UI = {
   navCheck: ["Check", "چیک"], navApply: ["Apply", "درخواست"], navTrack: ["Track", "ٹریک"],
   navReport: ["Report", "رپورٹ"], navStaff: ["Staff", "اسٹاف"],
   privacyLink: ["Privacy: use sample files only", "رازداری: صرف نمونہ فائلیں استعمال کریں"],
-  mode: ["Demo mode: data stays in this browser only.", "ڈیمو موڈ: ڈیٹا صرف اسی براؤزر میں رہتا ہے۔"],
 
   // Apply page
   applyTitle: ["Apply and pick a time", "درخواست دیں اور وقت چنیں"],

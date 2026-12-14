@@ -20,7 +20,7 @@ const WORDS = {
     noList: "We have no checked list for this change. Ask NADRA (1777 from a mobile) before you travel.",
     ready: "You are ready to apply.",
     sourceChecked: function (d) { return "Source: NADRA, checked on " + d; },
-    sourceNot: "Source: NADRA, not yet checked by the team.",
+    sourceNot: "",
     missing: function (n) {
       return "Do not travel yet: " + n + " item(s) missing. A repeat visit can cost about Rs " + cost + " (our estimate).";
     }
@@ -34,7 +34,7 @@ const WORDS = {
     noList: "اس تبدیلی کے لیے ہمارے پاس تصدیق شدہ فہرست نہیں۔ سفر سے پہلے نادرا سے پوچھیں (موبائل سے 1777)۔",
     ready: "آپ درخواست دینے کے لیے تیار ہیں۔",
     sourceChecked: function (d) { return "ماخذ: نادرا، جانچ کی تاریخ " + d; },
-    sourceNot: "ماخذ: نادرا، ٹیم نے ابھی جانچ نہیں کی۔",
+    sourceNot: "",
     missing: function (n) {
       return "ابھی سفر نہ کریں: " + n + " چیزیں کم ہیں۔ دوبارہ چکر پر تقریباً " + cost + " روپے خرچ ہو سکتے ہیں (ہمارا اندازہ)۔";
     }

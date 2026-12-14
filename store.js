@@ -172,8 +172,3 @@ async function showNotice(urdu) {
     console.log("Notice not loaded: " + error.message);
   }
 }
-function showMode() {
-  const el = document.getElementById("mode");
-  if (el && !ONLINE) { el.dataset.t = "mode"; el.textContent = t("mode"); }
-}
-showMode();
