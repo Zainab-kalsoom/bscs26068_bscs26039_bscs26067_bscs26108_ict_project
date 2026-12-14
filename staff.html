@@ -10,51 +10,72 @@
   <link rel="icon" href="icon-192.png">
 </head>
 <body>
-  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
-  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
-  <h1>Staff desk</h1>
-  <form id="loginForm">
-    <label for="email">Email</label>
+  <p class="notice" id="notice" data-t="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html" data-t="navCheck">Check</a><a href="apply.html" data-t="navApply">Apply</a><a href="track.html" data-t="navTrack">Track</a><a href="report.html" data-t="navReport">Report</a><a href="staff.html" data-t="navStaff">Staff</a></nav>
+  <button type="button" id="language" class="plain">اردو</button>
+  <h1 data-t="stTitle">Staff desk</h1>
+  <form id="loginForm" onsubmit="event.preventDefault()">
+    <label for="email" data-t="lblEmail">Email</label>
     <input type="email" id="email">
-    <label for="password">Password</label>
+    <label for="password" data-t="lblPassword">Password</label>
     <input type="password" id="password">
-    <button>Log in</button>
+    <button data-t="btnLogin">Log in</button>
   </form>
   <p id="message" role="status"></p>
   <div id="desk" hidden>
-    <button type="button" id="logout" class="plain">Log out</button>
-    <h2>Applications</h2>
-    <button type="button" id="refresh" class="plain">Refresh</button>
+    <button type="button" id="logout" class="plain" data-t="btnLogout">Log out</button>
+    <h2 data-t="stNoticeH">Centre notice</h2>
+    <form id="statusForm" onsubmit="event.preventDefault()">
+      <label for="status" data-t="lblStatus">Status today</label>
+      <select id="status">
+        <option value="Open as normal" data-t="Open as normal">Open as normal</option>
+        <option value="System down" data-t="System down">System down</option>
+        <option value="Closed today" data-t="Closed today">Closed today</option>
+        <option value="Long waiting time" data-t="Long waiting time">Long waiting time</option>
+      </select>
+      <label for="statusMessage" data-t="lblStatusMsg">Short message (optional)</label>
+      <input type="text" id="statusMessage" maxlength="120">
+      <button data-t="btnPost">Post notice</button>
+    </form>
+    <p id="statusSaved" class="small" role="status"></p>
+
+    <h2 data-t="stAppsH">Applications</h2>
+    <button type="button" id="refresh" class="plain" data-t="btnRefresh">Refresh</button>
     <div id="applications"></div>
 
-    <h2>Record a visit</h2>
-    <form id="visitForm">
-      <label for="visitService">Service</label>
+    <h2 data-t="stVisitH">Record a visit</h2>
+    <form id="visitForm" onsubmit="event.preventDefault()">
+      <label for="visitService" data-t="lblService">Service</label>
       <select id="visitService"></select>
-      <label for="outcome">What happened?</label>
+      <label for="outcome" data-t="lblHappened">What happened?</label>
       <select id="outcome">
-        <option value="">Finished in one visit</option>
-        <option>Missing document</option>
-        <option>Wrong or old document</option>
-        <option>System down</option>
-        <option>Staff unavailable</option>
-        <option>Other</option>
+        <option value="" data-t="oFinished">Finished in one visit</option>
+        <option value="Missing document" data-t="Missing document">Missing document</option>
+        <option value="Wrong or old document" data-t="Wrong or old document">Wrong or old document</option>
+        <option value="System down" data-t="System down">System down</option>
+        <option value="Staff unavailable" data-t="Staff unavailable">Staff unavailable</option>
+        <option value="Other" data-t="Other">Other</option>
       </select>
-      <label for="wait">Hours spent waiting</label>
+      <label for="wait" data-t="lblWait">Hours spent waiting</label>
       <input type="number" id="wait" min="0" max="12" step="0.5" value="2" required>
-      <button>Save visit</button>
+      <button data-t="btnSaveVisit">Save visit</button>
     </form>
 
-    <h2>Waste dashboard</h2>
+    <h2 data-t="stDashH">Waste dashboard</h2>
     <p id="simNote" class="warn"></p>
     <div id="stats"></div>
     <div id="chart"></div>
+
+    <h2 data-t="stReportsH">What citizens report</h2>
+    <p id="reportNote" class="warn"></p>
+    <div id="reportChart"></div>
   </div>
   <p id="mode" class="small"></p>
-  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <p class="small"><a href="privacy.html" data-t="privacyLink">Privacy: use sample files only</a></p>
   <script src="data.js"></script>
   <script src="config.js"></script>
+  <script src="loader.js"></script>
+  <script src="lang.js"></script>
   <script src="store.js"></script>
   <script src="staff.js"></script>
 </body>

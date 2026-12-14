@@ -96,20 +96,49 @@ const store = {
   },
 
   // ---------- visit log ----------
+  // "source" says who wrote the row: staff at the desk, or a citizen
   async addVisit(visit) {
-    if (ONLINE) check(await db.from("visit_logs").insert(visit));
-    else writeLocal("visits", readLocal("visits").concat(visit));
+    const row = { ...visit, source: "staff" };
+    if (ONLINE) check(await db.from("visit_logs").insert(row));
+    else writeLocal("visits", readLocal("visits").concat(row));
+  },
+  async addReport(report) {
+    const row = { ...report, source: "citizen" };
+    if (ONLINE) {
+      needDb();
+      check(await db.from("visit_logs").insert(row));
+    } else {
+      writeLocal("visits", readLocal("visits").concat(row));
+    }
   },
   async visits() {
     if (ONLINE) return check(await db.from("visit_logs").select("*"));
     return readLocal("visits");
+  },
+
+  // ---------- centre status notice ----------
+  async getStatus() {
+    if (ONLINE) {
+      needDb();
+      return check(await db.from("centre_status").select("*").eq("id", 1))[0];
+    }
+    return JSON.parse(localStorage.getItem("centreStatus"));
+  },
+  async setStatus(status, message) {
+    const row = { status: status, message: message, updated_at: new Date().toISOString() };
+    if (ONLINE) {
+      const saved = check(await db.from("centre_status").update(row).eq("id", 1).select());
+      if (saved.length === 0) throw new Error("Not saved. Run setup.sql again in Supabase.");
+    } else {
+      localStorage.setItem("centreStatus", JSON.stringify(row));
+    }
   }
 };
 
 // ---------- small helpers used by several pages ----------
 function serviceName(id) {
   const s = SERVICES.find(function (x) { return x.id === id; });
-  return s ? s.name : id;
+  return s ? (urdu ? s.nameUrdu : s.name) : id;
 }
 function niceTime(value) {
   return new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
@@ -121,8 +150,30 @@ function make(tag, text, className) {
   if (className) el.className = className;
   return el;
 }
+const NOTICE_URDU = {
+  "System down": "سسٹم بند ہے",
+  "Closed today": "آج مرکز بند ہے",
+  "Long waiting time": "انتظار بہت زیادہ ہے"
+};
+// Shows the red notice on the Check and Apply pages
+async function showNotice(urdu) {
+  const box = document.getElementById("centreNotice");
+  try {
+    const row = await store.getStatus();
+    box.hidden = true;
+    if (!row || row.status === "Open as normal") return;
+    // A notice older than 24 hours hides itself, so old news is not shown
+    if (Date.now() - new Date(row.updated_at).getTime() > 24 * 60 * 60 * 1000) return;
+    const title = urdu ? "مرکز کی اطلاع: " + NOTICE_URDU[row.status] : "Centre notice: " + row.status;
+    box.textContent = title + " (" + niceTime(row.updated_at) + ")" + (row.message ? ". " + row.message : "");
+    box.hidden = false;
+  } catch (error) {
+    // The checklist must still work if the notice cannot load
+    console.log("Notice not loaded: " + error.message);
+  }
+}
 function showMode() {
   const el = document.getElementById("mode");
-  if (el && !ONLINE) el.textContent = "Demo mode: data stays in this browser only.";
+  if (el && !ONLINE) { el.dataset.t = "mode"; el.textContent = t("mode"); }
 }
 showMode();

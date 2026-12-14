@@ -10,26 +10,29 @@
   <link rel="icon" href="icon-192.png">
 </head>
 <body>
-  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
-  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
-  <h1>Apply and pick a time</h1>
-  <form id="form">
-    <label for="service">Service</label>
+  <p class="notice" id="notice" data-t="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html" data-t="navCheck">Check</a><a href="apply.html" data-t="navApply">Apply</a><a href="track.html" data-t="navTrack">Track</a><a href="report.html" data-t="navReport">Report</a><a href="staff.html" data-t="navStaff">Staff</a></nav>
+  <button type="button" id="language" class="plain">اردو</button>
+  <h1 data-t="applyTitle">Apply and pick a time</h1>
+  <p id="centreNotice" class="alert" role="alert" hidden></p>
+  <form id="form" onsubmit="event.preventDefault()">
+    <label for="service" data-t="lblService">Service</label>
     <select id="service" required></select>
-    <label for="slot">Date and time of visit</label>
+    <label for="slot" data-t="lblSlot">Date and time of visit</label>
     <input type="datetime-local" id="slot" required>
-    <label for="file">Sample document (image or PDF)</label>
+    <label for="file" data-t="lblFile">Sample document (image or PDF)</label>
     <input type="file" id="file" accept="image/*,application/pdf" required>
-    <p class="warn">Upload a made-up sample only. Never a real CNIC.</p>
-    <button id="send">Send</button>
+    <p class="warn" data-t="warnSample">Upload a made-up sample only. Never a real CNIC.</p>
+    <button id="send" data-t="btnSend">Send</button>
   </form>
   <p id="message" role="status"></p>
   <p id="code" class="code"></p>
   <p id="mode" class="small"></p>
-  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <p class="small"><a href="privacy.html" data-t="privacyLink">Privacy: use sample files only</a></p>
   <script src="data.js"></script>
   <script src="config.js"></script>
+  <script src="loader.js"></script>
+  <script src="lang.js"></script>
   <script src="store.js"></script>
   <script src="apply.js"></script>
 </body>

@@ -10,22 +10,26 @@
   <link rel="icon" href="icon-192.png">
 </head>
 <body>
-  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
-  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
-  <h1>Privacy</h1>
-  <p>This is a class prototype. Use made-up samples only, never a real CNIC or personal document.</p>
-  <h2>What is saved</h2>
-  <p>The service chosen, the visit time, one sample file, a tracking code and the staff decision.</p>
-  <h2>Why</h2>
-  <p>So demo staff can check the file before a visit and the citizen can see the result.</p>
-  <h2>Who can see it</h2>
-  <p>Demo staff can see applications and files. Anyone who has a tracking code can see that application's service, time and result, not the file.</p>
-  <h2>Deletion</h2>
-  <p>The team will delete all prototype data after the course presentation is graded.</p>
+  <p class="notice" id="notice" data-t="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html" data-t="navCheck">Check</a><a href="apply.html" data-t="navApply">Apply</a><a href="track.html" data-t="navTrack">Track</a><a href="report.html" data-t="navReport">Report</a><a href="staff.html" data-t="navStaff">Staff</a></nav>
+  <button type="button" id="language" class="plain">اردو</button>
+  <h1 data-t="pvTitle">Privacy</h1>
+  <p data-t="pvIntro">This is a class prototype. Use made-up samples only, never a real CNIC or personal document.</p>
+  <h2 data-t="pvH1">What is saved</h2>
+  <p data-t="pvP1">The service chosen, the visit time, one sample file, a tracking code and the staff decision.</p>
+  <p data-t="pvP2">If you report a wasted visit: the service, the reason and the hours waited. No name.</p>
+  <h2 data-t="pvH2">Why</h2>
+  <p data-t="pvP3">So demo staff can check the file before a visit, the citizen can see the result, and the team can see why visits are repeated.</p>
+  <h2 data-t="pvH3">Who can see it</h2>
+  <p data-t="pvP4">Demo staff can see applications and files. Anyone who has a tracking code can see that application's service, time and result, not the file.</p>
+  <h2 data-t="pvH4">Deletion</h2>
+  <p data-t="pvP5">The team will delete all prototype data after the course presentation is graded.</p>
   <p id="mode" class="small"></p>
-  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
+  <p class="small"><a href="privacy.html" data-t="privacyLink">Privacy: use sample files only</a></p>
   <script src="data.js"></script>
   <script src="config.js"></script>
+  <script src="loader.js"></script>
+  <script src="lang.js"></script>
   <script src="store.js"></script>
 </body>
 </html>

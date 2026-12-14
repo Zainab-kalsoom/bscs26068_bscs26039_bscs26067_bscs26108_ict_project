@@ -10,12 +10,17 @@
   <link rel="icon" href="icon-192.png">
 </head>
 <body>
-  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
-  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
+  <p class="notice" id="notice" data-t="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html" data-t="navCheck">Check</a><a href="apply.html" data-t="navApply">Apply</a><a href="track.html" data-t="navTrack">Track</a><a href="report.html" data-t="navReport">Report</a><a href="staff.html" data-t="navStaff">Staff</a></nav>
   <button type="button" id="language" class="plain">اردو</button>
   <h1 id="title">Check before you go</h1>
+  <p id="centreNotice" class="alert" role="alert" hidden></p>
   <label for="service" id="serviceLabel">Choose your service</label>
   <select id="service"></select>
+  <div id="questionArea" hidden>
+    <label for="choice" id="questionLabel"></label>
+    <select id="choice"></select>
+  </div>
   <p id="fee"></p>
   <h2 id="tickLabel">Tick what you already have</h2>
   <ul id="list"></ul>
@@ -23,10 +28,11 @@
   <a class="button" id="applyLink" href="apply.html">Apply now</a>
   <p id="source" class="small"></p>
   <p id="mode" class="small"></p>
-  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <p class="small"><a href="privacy.html" data-t="privacyLink">Privacy: use sample files only</a></p>
   <script src="data.js"></script>
   <script src="config.js"></script>
+  <script src="loader.js"></script>
+  <script src="lang.js"></script>
   <script src="store.js"></script>
   <script src="index.js"></script>
 </body>

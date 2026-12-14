@@ -10,20 +10,22 @@
   <link rel="icon" href="icon-192.png">
 </head>
 <body>
-  <p class="notice" id="notice">Student prototype, not affiliated with NADRA.</p>
-  <nav><a href="index.html">Check</a><a href="apply.html">Apply</a><a href="track.html">Track</a><a href="staff.html">Staff</a></nav>
-  <h1>Check your result</h1>
-  <form id="form">
-    <label for="codeInput">Tracking code</label>
+  <p class="notice" id="notice" data-t="notice">Student prototype, not affiliated with NADRA.</p>
+  <nav><a href="index.html" data-t="navCheck">Check</a><a href="apply.html" data-t="navApply">Apply</a><a href="track.html" data-t="navTrack">Track</a><a href="report.html" data-t="navReport">Report</a><a href="staff.html" data-t="navStaff">Staff</a></nav>
+  <button type="button" id="language" class="plain">اردو</button>
+  <h1 data-t="trackTitle">Check your result</h1>
+  <form id="form" onsubmit="event.preventDefault()">
+    <label for="codeInput" data-t="lblCode">Tracking code</label>
     <input type="text" id="codeInput" maxlength="8" autocomplete="off" required>
-    <button>Check</button>
+    <button data-t="btnCheck">Check</button>
   </form>
   <div id="result" role="status"></div>
   <p id="mode" class="small"></p>
-  <p class="small"><a href="privacy.html">Privacy: use sample files only</a></p>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <p class="small"><a href="privacy.html" data-t="privacyLink">Privacy: use sample files only</a></p>
   <script src="data.js"></script>
   <script src="config.js"></script>
+  <script src="loader.js"></script>
+  <script src="lang.js"></script>
   <script src="store.js"></script>
   <script src="track.js"></script>
 </body>
